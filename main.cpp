@@ -17,7 +17,7 @@ int main()
     try {
         timer.timestart();
 
-        ifstream file("students100000.txt");
+        ifstream file("students.txt");
 cout<<"Time taken to read file : " << endl;
         timer.timetaken();
 
@@ -44,12 +44,13 @@ cout<<"Time taken to sort file : " << endl;
        timer.timetaken();
 
         timer.timestart();
-     auto passsplit = [](const Person& s) {
-            return (s.FinalgradeAvg >= 5) || (s.FinalgradeMed >= 5);
-        };
-
-        copy_if(students.begin(), students.end(), back_inserter(pass), passsplit);
-        students.remove_if(passsplit);
+        for (const auto& s : students) {
+            if( (s.FinalgradeAvg >= 5 )|| (s.FinalgradeMed >= 5)  )
+            {
+                pass.push_back(s);
+            }
+            else{ fail.push_back(s);}
+       }
 
        cout<<"Time taken to split file : " << endl;
  timer.timetaken();
@@ -59,18 +60,26 @@ timer.timestart();
         cout << "PASSED" << endl;
        outputtemplate();
 
-       ofstream passout("passed.txt");
+       ofstream passout("passed.txt"), failedout ( "failed.txt");
        passout << left << setw(15) << "Name" << setw(15) << "Surname"
              << setw(20) << "Final (Avg.)" << setw(5) << "|" << "Final (Med.)" << endl;
 
-
+             failedout<< left << setw(15) << "Name" << setw(15) << "Surname"
+             << setw(20) << "Final (Avg.)" << setw(5) << "|" << "Final (Med.)" << endl;
 
        for (const auto& s : pass)
        {
            passout << s;
            cout<<s<<endl;
        }
+       cout << "FAILED" << endl;
+        outputtemplate();
 
+       for (const auto& s : fail)
+       {
+           failedout << s;
+           cout<<s<<endl;
+       }
 
        cout<<"Time taken to output two new files : " << endl;
  timer.timetaken();
@@ -82,3 +91,4 @@ timer.timestart();
 
     return 0;
 }
+
